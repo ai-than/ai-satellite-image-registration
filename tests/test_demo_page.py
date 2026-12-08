@@ -8,7 +8,7 @@ import rasterio
 ROOT = Path(__file__).parents[1]
 PAGE = ROOT / "docs"
 SOURCES = ["index.html", "demo.css", "demo.js"]
-REPOSITORY = "https://github.com/esamoun/ai-satellite-image-registration"
+REPOSITORY = "https://github.com/ai-than/ai-satellite-image-registration"
 TYPEFACE = "fonts/SchibstedGrotesk-wght.woff2"
 # The one address the page's code holds without ever fetching it: it names the
 # SVG format.

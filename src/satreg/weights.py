@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 from .compute import file_sha256
 
 # The repository whose releases hold the weights, as owner/name.
-REPOSITORY = "esamoun/ai-satellite-image-registration"
+REPOSITORY = "ai-than/ai-satellite-image-registration"
 
 # The environment variable a token is read from, for a repository that is not
 # public; this one is, and needs none. The token is never an option of a

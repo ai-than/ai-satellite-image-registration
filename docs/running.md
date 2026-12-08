@@ -8,7 +8,7 @@ of [`evaluation.md`](evaluation.md), level by level.
 ## The container image
 
 ```bash
-docker run --rm --network none ghcr.io/esamoun/ai-satellite-image-registration:1.0.0 register
+docker run --rm --network none ghcr.io/ai-than/ai-satellite-image-registration:1.0.0 register
 ```
 
 The container image runs `satreg` with no Python to install and no network.
@@ -34,7 +34,7 @@ method:
 ```bash
 docker run --rm --network none --user "$(id -u):$(id -g)" \
     --volume "$PWD:/work" \
-    ghcr.io/esamoun/ai-satellite-image-registration:1.0.0 \
+    ghcr.io/ai-than/ai-satellite-image-registration:1.0.0 \
     register /work/reference.tif /work/moving.tif \
     --method phase_correlation --out /work/out
 ```
@@ -780,7 +780,7 @@ satreg validate --config configs/validation.toml --light --methods raft raft_ft
 `raft_ft` and `raft_small_ft` are RAFT large and RAFT small with the weights
 the two trainings above kept, the `best.pt` of `large-cross-date` and of
 `small-cross-date`. The two files are assets of the GitHub release
-[`weights-n3`](https://github.com/esamoun/ai-satellite-image-registration/releases/tag/weights-n3),
+[`weights-n3`](https://github.com/ai-than/ai-satellite-image-registration/releases/tag/weights-n3),
 and `satreg` fetches them by itself, as torchvision does for the pretrained
 ones: on first use a method downloads its file to PyTorch's cache
 (`~/.cache/torch/hub/checkpoints/`), outside the repository, and checks its

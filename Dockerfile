@@ -15,7 +15,7 @@
 FROM python:3.13-slim
 
 # The repository GitHub links the published package to.
-LABEL org.opencontainers.image.source="https://github.com/esamoun/ai-satellite-image-registration"
+LABEL org.opencontainers.image.source="https://github.com/ai-than/ai-satellite-image-registration"
 
 # Where the fine-tuned files are cached and read: `satreg` works out PyTorch's
 # cache directory from TORCH_HOME without importing PyTorch. matplotlib wants a
