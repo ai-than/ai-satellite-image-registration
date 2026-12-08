@@ -2,7 +2,7 @@
 
 **Aligning satellite images to a tenth of a pixel: classic methods vs AI.**
 
-[![CI](https://github.com/esamoun/ai-satellite-image-registration/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/esamoun/ai-satellite-image-registration/actions/workflows/ci.yml)
+[![CI](https://github.com/ai-than/ai-satellite-image-registration/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ai-than/ai-satellite-image-registration/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 
@@ -12,13 +12,13 @@ classic and deep-learning methods recover the displacement between two
 Sentinel-2 images, on accuracy and on compute cost. Displacements are simulated
 on real imagery, so the ground truth is exact down to a fraction of a pixel.
 
-[![The cost curve of the final evaluation: error and failed pairs against the time of a call, and error against memory, for the classic methods and for RAFT pretrained and fine-tuned](docs/results/n3/final/curve.png)](https://esamoun.github.io/ai-satellite-image-registration/)
+[![The cost curve of the final evaluation: error and failed pairs against the time of a call, and error against memory, for the classic methods and for RAFT pretrained and fine-tuned](docs/results/n3/final/curve.png)](https://ai-than.github.io/ai-satellite-image-registration/)
 
 *The cost curve of the final evaluation, on the 1,800 pairs of the two
 held-out sites: error and failed pairs against the time of a call on a laptop
 CPU, and error against memory. Lower and further left is better.*
 
-**[The demo page](https://esamoun.github.io/ai-satellite-image-registration/)**:
+**[The demo page](https://ai-than.github.io/ai-satellite-image-registration/)**:
 one pair per site, before and after each method's correction, and the cost
 curve above, point by point. It computes nothing: it shows files `satreg demo`
 wrote.
@@ -40,7 +40,7 @@ a pair of your own, the demo page and the container image.
 ## Run it
 
 ```bash
-docker run --rm --network none ghcr.io/esamoun/ai-satellite-image-registration:1.0.0 register
+docker run --rm --network none ghcr.io/ai-than/ai-satellite-image-registration:1.0.0 register
 ```
 
 With no method, `satreg register` lists the twelve methods the container image
@@ -53,7 +53,7 @@ To see a result, register one of the demo pairs the container image holds. It
 writes to `out/` in the current directory:
 
 ```bash
-docker run --rm --network none --user "$(id -u):$(id -g)" --volume "$PWD:/work" ghcr.io/esamoun/ai-satellite-image-registration:1.0.0 register examples/beauce/clean/reference.tif examples/beauce/clean/moving_translation.tif --method phase_correlation --out /work/out
+docker run --rm --network none --user "$(id -u):$(id -g)" --volume "$PWD:/work" ghcr.io/ai-than/ai-satellite-image-registration:1.0.0 register examples/beauce/clean/reference.tif examples/beauce/clean/moving_translation.tif --method phase_correlation --out /work/out
 ```
 
 It prints the displacement it found: outside a container on the M1,
@@ -203,7 +203,7 @@ dataset's terms reach the weights trained on it is not settled here. The
 fine-tuned weights are published for research and for reproducing this project's
 results. No commercial right is granted. The sources, as read on 2026-10-15, are
 in
-[`docs/decisions.md`](https://github.com/esamoun/ai-satellite-image-registration/blob/main/docs/decisions.md).
+[`docs/decisions.md`](https://github.com/ai-than/ai-satellite-image-registration/blob/main/docs/decisions.md).
 
 **The Sentinel-2 pixels.** [`examples/`](examples/), [`docs/demo/`](docs/demo/),
 [`docker/data/`](docker/data/) and [`tests/data/`](tests/data/) hold pieces cut
